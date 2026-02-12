@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envelope Letter</title>
+
+<style>
+:root {
+    --bg-envelope: #f5edd1;
+    --tab: #ecdeb8;
+    --cover: #e6cfa7;
+    --heart: #d92027;
+    --text: #444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: #fde2e4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope-wrapper {
+    cursor: pointer;
+    position: relative;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 230px;
+    background: var(--bg-envelope);
+    overflow: hidden; /* hide letter before click */
+}
+
+/* top flap */
+.envelope::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    border-top: 130px solid var(--tab);
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    top: 0;
+    transform-origin: top;
+    transition: .6s ease;
+}
+
+/* envelope body */
+.envelope::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    border-top: 130px solid transparent;
+    border-left: 150px solid var(--cover);
+    border-right: 150px solid var(--cover);
+    border-bottom: 100px solid var(--cover);
+}
+
+/* letter (hidden inside) */
+.letter {
+    position: absolute;
+    left: 20%;
+    bottom: -100%; /* 🔴 hide */
+    width: 60%;
+    height: 80%;
+    background: #fff;
+    padding: 12px;
+    text-align: center;
+    z-index: 1;
+    transition: 1s ease;
+}
+
+.text {
+    font-size: 11px;
+    color: var(--text);
+}
+
+/* heart */
+.heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    background: var(--heart);
+    transform: translate(-50%, -20%) rotate(45deg);
+    z-index: 5;
+    transition: .5s ease .5s;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: var(--heart);
+    border-radius: 50%;
+}
+
+.heart::before { top: -7px; }
+.heart::after { left: -7px; }
+
+/* ================= OPEN STATE ================= */
+
+.envelope-wrapper.open .envelope::before {
+    transform: rotateX(180deg);
+}
+
+.envelope-wrapper.open .letter {
+    bottom: 30px;     /* 🔥 slide out */
+    z-index: 4;
+}
+
+.envelope-wrapper.open .heart {
+    opacity: 0;
+}
+strong{
+    font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+
+            background: linear-gradient(
+                90deg,
+                red,
+                orange,
+                yellow,
+                green,
+                cyan,
+                blue,
+                violet
+            );
+            background-size: 400%;
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+
+            animation: fire 2s linear infinite,
+                       glow 1.5s ease-in-out infinite alternate;
+}
+@keyframes fire {
+            0%   { background-position: 0%; }
+            100% { background-position: 400%; }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow:
+                    0 0 5px red,
+                    0 0 10px orange,
+                    0 0 20px yellow;
+            }
+            to {
+                text-shadow:
+                    2px 2px 10px cyan,
+                    4px 4px 20px blue,
+                    6px 6px 30px violet;
+            }
+        }
+</style>
+</head>
+
+<body>
+
+<div class="envelope-wrapper">
+    <div class="envelope">
+        <div class="letter">
+            <div class="text">
+                <strong>To my love ❤️</strong>
+                <p>
+                    You are my today, my tomorrow, and my forever.
+                    Happy Valentine’s Day 💌
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="heart"></div>
+</div>
+
+<script>
+const wrapper = document.querySelector('.envelope-wrapper');
+wrapper.addEventListener('click', () => {
+    wrapper.classList.toggle('open');
+});
+</script>
+
+</body>
+</html>
